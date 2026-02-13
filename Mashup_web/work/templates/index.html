@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mashup Web Service</title>
+  <style>
+    body { font-family: Arial; max-width: 700px; margin: 40px auto; }
+    label { display:block; margin-top: 12px; font-weight: 600; }
+    input { width: 100%; padding: 10px; margin-top: 6px; }
+    button { margin-top: 16px; padding: 10px 16px; cursor:pointer; }
+    .msg { margin-top: 16px; padding: 12px; border-radius: 6px; }
+    .ok { background: #e8fff0; border: 1px solid #7bd39a; }
+    .err { background: #ffecec; border: 1px solid #ff8d8d; }
+  </style>
+</head>
+<body>
+  <h2>Program 2: Mashup Web Service</h2>
+
+  <form method="POST" action="/submit">
+    <label>Singer Name</label>
+    <input name="singer" placeholder="Sharry Maan" required />
+
+    <label># of videos (must be > 10)</label>
+    <input name="n" type="number" min="1" placeholder="20" required />
+
+    <label>Duration of each video in seconds (must be > 20)</label>
+    <input name="duration" type="number" min="1" placeholder="30" required />
+
+    <label>Email ID</label>
+    <input name="email" type="email" placeholder="abc@gmail.com" required />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  {% if message %}
+    <div class="msg {{ 'ok' if success else 'err' }}">{{ message }}</div>
+  {% endif %}
+</body>
+</html>
